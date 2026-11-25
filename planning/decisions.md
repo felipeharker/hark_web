@@ -117,7 +117,7 @@ Twitter meta and a canonical link in every `<head>`, absolute on the site's
 subdomain; `robots.txt` (allow all) and `sitemap.xml` at each site's root.
 The image is the page's own cover where it has one, otherwise a typographic
 card in the standard's type, `assets/og.jpg` — never a Macaulay Library
-photograph. *Why:* links pasted into LinkedIn, messages and Slack showed no
+photograph. *Why:* links pasted into LinkedIn and messages showed no
 card.
 
 **`hark-site-staging` is deleted;** its `staging` branch, two commits ahead
