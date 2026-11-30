@@ -4,6 +4,29 @@ Why felipeharker.org is built the way it is. Newest first. Each entry says
 what was decided, why, and what it replaced; reverse one by adding a new
 entry, not by editing an old one.
 
+## 2026-11-30 — The birding report reads its map, places and species together
+
+**On the birding report the map sits beside the location list, sticky on a
+wide screen, and the two share one selection:** a pin opens its row, a row
+flies the map to its pin, and pointing at either labels the pin. A closed
+row already carries its county and state, last visit, checklists, species
+and photos; the list filters by name or place and sorts by latest visit
+(the default), A–Z, place (grouped by county and state — the eBird export
+has no city) or most species, one click each, in a line of small capitals
+like the design switch. An open row shows its figures, photos, species with
+how often each was recorded, and checklists. **A Species section** lists
+every species with its photo, the places it was seen (each opens that
+location), its checklist count and last sighting, in taxonomic, A–Z, most
+recorded or latest order. **Media is one gallery**, newest first, captioned
+with date and place; the masthead's dateline carries the totals; checklist
+pages show species and photos together and link the location on the map
+and the checklist on eBird. Below 1080px the map moves above the list.
+*Why:* the owner's call — fewer clicks, more information, and a selection
+that shows clearly where it is and what it holds; a pin used to scroll the
+map out of view, and a row said nothing until opened. *Replaces:* the Map
+section above a list of name-only rows, busiest first, and Media as one
+collapsible row per place.
+
 ## 2026-11-11 — Five diagram plates per academic project, drawn from the models
 
 **Each academic project has the same five diagram plates, drawn from its
