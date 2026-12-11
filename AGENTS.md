@@ -4,9 +4,9 @@ felipeharker.org: the portfolio and the web standards. Read
 [`README.md`](README.md) first: the family of sites, the layout, and how to
 run, check and deploy it. The academic projects, the birding report and the
 resume are their own sites, in `hark_academic`, `hark_birding` and
-`hark_resume` beside this folder, each with its own `AGENTS.md`; so are Dove
-Habitat and Charmera, project sites, in `hark_dove_habitat` and
-`hark_charmera`. The standard, the decision
+`hark_resume` beside this folder (all in `CODEBASE\hark_sites`), each with
+its own `AGENTS.md`; so are Dove Habitat and Charmera, project sites, in
+`hark_dove_habitat` and `hark_charmera` (in `CODEBASE\hark_projects`). The standard, the decision
 log and the roadmap for all of them live here.
 
 ## Rules

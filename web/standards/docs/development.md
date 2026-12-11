@@ -16,9 +16,9 @@ are built to this one standard.
 | Birding | https://birds.felipeharker.org/ | `hark_birding` | Next.js, static export |
 | Resume | https://resume.felipeharker.org/ | `hark_resume` | Static HTML |
 
-`hark_web` (`C:\Users\fharker\Documents\CODEBASE\hark_web`,
+`hark_web` (`C:\Users\fharker\Documents\CODEBASE\hark_sites\hark_web`,
 `github.com/felipeharker/hark_web`) holds the portfolio, the standard and the
-planning for all four; the others sit beside it in `CODEBASE`. The list of
+planning for all four; the others sit beside it in `CODEBASE\hark_sites`. The list of
 sites is in [`tools/sites.mjs`](../../../tools/sites.mjs) here, as `FAMILY`,
 and in `tools/site.mjs` in each of the other three: the site links and the
 checks read it.

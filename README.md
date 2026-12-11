@@ -96,8 +96,9 @@ sites. See [wiki/Deploying.md](wiki/Deploying.md).
 
 ## Elsewhere in CODEBASE
 
-`hark_academic`, `hark_birding`, `hark_resume`, `hark_dove_habitat` and
-`hark_charmera` sit beside this folder in `CODEBASE`. The Rhino and Grasshopper work, with its own standards, lives in
+`hark_academic`, `hark_birding` and `hark_resume` sit beside this folder in
+`CODEBASE\hark_sites`; `hark_dove_habitat` and `hark_charmera` are in
+`CODEBASE\hark_projects`. The Rhino and Grasshopper work, with its own standards, lives in
 a separate workspace, `CODEBASE\parametric` (the private `parametric_*`
 repositories); nothing here depends on it. The earlier `hark_*` repositories
 are archived under `<name>_archive`.
