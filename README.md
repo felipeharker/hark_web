@@ -34,7 +34,6 @@ hark_web/
   ARCHITECTURE.md     diagrams: how the sites, the stylesheet, the builds and the services relate
   AGENTS.md           rules for coding agents (CLAUDE.md points here)
   wrangler.jsonc      the Cloudflare Worker that publishes dist/
-  render.yaml         the Render service, recorded, until it is removed
   tools/
     sites.mjs         the parts served here, and the family of sites
     serve.mjs         serve the site locally, from source
@@ -103,11 +102,9 @@ The site's address, felipeharker.org, is the Worker's custom domain, set in
 has one address. `www.felipeharker.org` is sent there by a redirect rule on
 the zone.
 
-The site was on Render until 2026-12-22. The Render static site `hark-site`
-is still there, recorded in [`render.yaml`](render.yaml), and still builds
-from `main`, but no visitor reaches it: the names point at Cloudflare, and
-the service's onrender.com address is off. `render.yaml` goes when the
-service is removed. See [wiki/Deploying.md](wiki/Deploying.md).
+The site was on Render until 2026-12-22. Its Render static site,
+`hark-site`, was removed that day, and `render.yaml` with it. See
+[wiki/Deploying.md](wiki/Deploying.md).
 
 ## Elsewhere in CODEBASE
 
