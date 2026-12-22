@@ -3,9 +3,8 @@
 # whose pages this replaces. See wiki/Home.md, "Using these pages on GitHub".
 #
 # Until the wiki's first page exists on GitHub there is nothing to push to,
-# and the run ends with a warning rather than failing: Render deploys
-# felipeharker.org only once every check on a push has passed, so a failure
-# here would hold back the site.
+# and the run ends with a warning rather than failing: a wiki that is not
+# there yet is no fault of the push.
 name: Wiki
 
 on:

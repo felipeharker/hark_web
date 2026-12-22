@@ -318,8 +318,8 @@ one address. Every file answers at its own path, and `_redirects` in the
 published folder has a folder's `index.html` answer at the folder. The old
 paths on felipeharker.org — `/academic/`, `/birds/`, `/resume/` — redirect
 to the new sites, path and all. The sites were on Render until 2026-12-22;
-a repository's `render.yaml` records the service left there until it is
-removed.
+the services they had there were removed that day, each with its
+repository's `render.yaml`.
 
 ## Adding a site
 

@@ -26,6 +26,16 @@ stay, building from `main` and reaching no visitor, until the owner removes
 them; a `render.yaml` goes with its service. *Replaces:* the Render custom
 domains and Porkbun CNAMEs of 2026-10-28.
 
+**The sites' Render services were removed the same day,** once each name
+answered from Cloudflare: `hark-site`, `hark-academic`, `hark-birding`,
+`hark-resume`, `hark-dove-habitat`, `hark-charmera` and
+`alexandria-phoenix`, each with its Blueprint disconnected first and its
+repository's `render.yaml` taken out after. *Why:* the owner's call — none
+reached a visitor any more, and Render charges for a custom domain past the
+plan's two. The games keep their Render services for now, so their first
+addresses still forward. *Replaces:* "the Render services stay", in the
+paragraph above.
+
 **Every push is still checked before it deploys.** A Worker's build command
 is its repository's check — here `node tools/check.mjs`, then the build —
 and Workers Builds deploys only if it passes. The `Check` GitHub Action

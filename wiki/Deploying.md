@@ -108,16 +108,16 @@ The second line shows exactly what will be published.
   `hark-resume-redirect` and `dove-habitat`, deleted on 2026-10-28; old
   links to them no longer work.
 
-## What Is Left on Render
+## What Was on Render
 
-Every service the sites had on Render is still there, in the workspace
-Harker-Hub, until the owner removes it: `hark-site`, `hark-academic`,
-`hark-birding`, `hark-resume`, `hark-dove-habitat`, `hark-charmera` and
-`alexandria-phoenix`. Each still builds from `main`, as its `render.yaml` records, and reaches no visitor: its names
-point at Cloudflare and its `onrender.com` address is off. A `render.yaml`
-is synced as a Render Blueprint named after its repository, and goes when
-its service does. While a service keeps a custom domain it counts toward
-Render's charge for them ($0.25 a month each past the plan's two).
+The services the sites had on Render, in the workspace Harker-Hub, were
+deleted on 2026-12-22, once every name answered from Cloudflare:
+`hark-site`, `hark-academic`, `hark-birding`, `hark-resume`,
+`hark-dove-habitat`, `hark-charmera` and `alexandria-phoenix`. Each had its
+`onrender.com` address off, so no link to one existed. Its Blueprint was
+disconnected first, so that a sync could not make the service again, and
+its repository's `render.yaml` went with it. The games keep their Render
+services for now, so their first addresses still forward (above).
 
 The move to four sites is tracked in
 [`planning/roadmap.md`](../planning/roadmap.md).

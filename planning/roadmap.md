@@ -13,7 +13,8 @@ when it is done, with the date.
       Builds from `main`, the check first (2026-12-22)
 - [x] Every address is its Worker's custom domain; `www` is a redirect rule
       (2026-12-22)
-- [ ] The Render services removed, and each `render.yaml` with them
+- [x] The sites' Render services removed, and each `render.yaml` with them
+      (2026-12-22)
 
 ## Before: one address, one cookie, checks before deploys (2026-10-28)
 
