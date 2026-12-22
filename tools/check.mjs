@@ -38,6 +38,9 @@ const SKIP = new Set(['.git', 'node_modules', '.next', 'dist']);
 const WEB_FILES = new Set(['.html', '.css', '.js', '.svg', '.jpg', '.jpeg', '.png', '.webp', '.ico']);
 // What search engines read, at the root of the site served at /: robots.txt names the sitemap.
 const CRAWLER_FILES = new Set(['robots.txt', 'sitemap.xml']);
+// What Cloudflare reads and does not serve, at the same root: the redirects and
+// the paths a folder's index.html answers at, and any response headers.
+const HOST_FILES = new Set(['_redirects', '_headers']);
 const problems = [];
 const problem = (where, what) => problems.push(`${where}: ${what}`);
 const rel = (p) => relative(ROOT, p).split(sep).join('/');
@@ -125,7 +128,7 @@ console.log('\nPublished folders\n');
 for (const site of SITES.filter((s) => s.kind === 'static')) {
   const files = walk(join(ROOT, site.dir));
   const odd = files.filter((f) => !WEB_FILES.has(extname(f).toLowerCase())
-    && !(site.path === '/' && CRAWLER_FILES.has(relative(join(ROOT, site.dir), f))));
+    && !(site.path === '/' && (CRAWLER_FILES.has(relative(join(ROOT, site.dir), f)) || HOST_FILES.has(relative(join(ROOT, site.dir), f)))));
   for (const f of odd) problem(rel(f), 'is not a web file, and everything in site/ is published');
   console.log(`  ${site.name.padEnd(10)} ${String(files.length).padStart(4)} files, ${odd.length} that should not be published`);
 }

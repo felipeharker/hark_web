@@ -1,0 +1,22 @@
+# Read by Cloudflare and not served. The build copies it to the root of dist/.
+
+# The paths that moved to their own sites in 2026-10, sent there with the
+# rest of the path.
+/academic https://academic.felipeharker.org/ 301
+/academic/* https://academic.felipeharker.org/:splat 301
+/birds https://birds.felipeharker.org/ 301
+/birds/* https://birds.felipeharker.org/:splat 301
+/resume https://resume.felipeharker.org/ 301
+/resume/* https://resume.felipeharker.org/:splat 301
+
+# wrangler.jsonc has every file answer only at its own path, so these rules
+# serve a folder's index.html at the folder: / here, and each part of the
+# site served at a path of its own (SITES in tools/sites.mjs), which gets
+# two lines: its index page at the folder, and its address without the
+# closing slash leading there. Each folder is named. One rule for every
+# folder at once (/*/ /:splat/index.html 200) is tried, on Cloudflare,
+# before the rules above for a path that ends in a slash, so /birds/ and
+# /birds/checklist/S123/ were not found instead of sent on.
+/ /index.html 200
+/standards /standards/ 301
+/standards/ /standards/index.html 200

@@ -1,6 +1,8 @@
 # Checks felipeharker.org against its standard on every push and pull
-# request: tools/check.mjs, then the build Render runs. Render deploys a push
-# to main only once this passes (Auto-Deploy: After CI Checks Pass).
+# request: tools/check.mjs, then the build the host runs. Render deploys a
+# push to main only once this passes (Auto-Deploy: After CI Checks Pass);
+# Cloudflare runs the same two steps itself and deploys only if they pass
+# (wrangler.jsonc, wiki/Deploying.md).
 name: Check
 
 on:

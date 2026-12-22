@@ -33,7 +33,7 @@ the standard as it is deployed, not as it is in this folder. The design a
 reader picks on the local front page does not reach them: the choice
 travels only on links between the live sites.
 
-## Exactly what Render will publish
+## Exactly what Cloudflare will publish
 
 ```bash
 node tools/build.mjs        # assembles dist/

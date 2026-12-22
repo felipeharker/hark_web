@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds felipeharker.org into dist/: what Render publishes.
+ * Builds felipeharker.org into dist/: what Cloudflare publishes.
  *
  *   node tools/build.mjs
  *
@@ -18,7 +18,7 @@
  * addresses, unfingerprinted; the birding app's own stylesheets are
  * fingerprinted by Next.)
  *
- * Plain Node, no dependencies, so Render needs nothing but Node to run it.
+ * Plain Node, no dependencies, so the host needs nothing but Node to run it.
  */
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';

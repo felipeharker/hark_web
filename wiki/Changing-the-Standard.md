@@ -39,7 +39,7 @@ build time: `npm run dev`, `npm run build` and `npm run lint` fetch it into
 ignored by git — never edit it. To try an undeployed change there, run
 `HARK_CSS=../../hark_web/web/standards/site/hark.css npm run dev` in
 `hark_birding/web`; to carry a deployed change to the live report, redeploy
-`hark-birding` (any push, or a manual deploy on Render).
+`hark-birding` (any push, or a build started by hand in Cloudflare).
 
 ## The two designs
 

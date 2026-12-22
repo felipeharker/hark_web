@@ -2,8 +2,8 @@
 
 [felipeharker.org](https://felipeharker.org/): the portfolio, and the web
 standards that it and the sites beside it are built to. It is the front of a
-family of four sites, each in its own repository and on its own Render
-service, all linked from here and from each other, and the project sites
+family of four sites, each in its own repository and served by its own
+Cloudflare Worker, all linked from here and from each other, and the project sites
 its tiles open, such as Dove Habitat:
 
 | Site | Address | Repository | What it holds |
@@ -33,12 +33,13 @@ hark_web/
   README.md           this page
   ARCHITECTURE.md     diagrams: how the sites, the stylesheet, the builds and the services relate
   AGENTS.md           rules for coding agents (CLAUDE.md points here)
-  render.yaml         the Render service, recorded
+  wrangler.jsonc      the Cloudflare Worker that publishes dist/
+  render.yaml         the Render service, recorded, until it is removed
   tools/
     sites.mjs         the parts served here, and the family of sites
     serve.mjs         serve the site locally, from source
     check.mjs         check pages, links, published files and docs
-    build.mjs         build the site into dist/ for Render
+    build.mjs         build the site into dist/ for the host
     wiki.mjs          publish wiki/ as the GitHub wiki
   web/
     standards/        the standard: site/hark.css, site/hark.js, docs/, the specimen page
@@ -89,10 +90,24 @@ node tools/check.mjs
 
 ## Deploying
 
-One Render static site, `hark-site`, deployed from `main` on every push:
-build command `node tools/build.mjs`, publish directory `dist`. Its redirect
-rules send the old paths `/academic/`, `/birds/` and `/resume/` to the new
-sites. See [wiki/Deploying.md](wiki/Deploying.md).
+Cloudflare publishes the site: the Worker `hark-site`, static files with no
+script, set up in [`wrangler.jsonc`](wrangler.jsonc). Workers Builds runs
+`node tools/check.mjs` and `node tools/build.mjs` on every push to `main`
+and, if both pass, publishes `dist`. `web/portfolio/site/_redirects`, which
+Cloudflare reads and does not serve, sends the old paths `/academic/`,
+`/birds/` and `/resume/` to the new sites and has a folder's `index.html`
+answer at the folder.
+
+The site's address, felipeharker.org, is the Worker's custom domain, set in
+`wrangler.jsonc`; its workers.dev and preview addresses are off, so the site
+has one address. `www.felipeharker.org` is sent there by a redirect rule on
+the zone.
+
+The site was on Render until 2026-12-22. The Render static site `hark-site`
+is still there, recorded in [`render.yaml`](render.yaml), and still builds
+from `main`, but no visitor reaches it: the names point at Cloudflare, and
+the service's onrender.com address is off. `render.yaml` goes when the
+service is removed. See [wiki/Deploying.md](wiki/Deploying.md).
 
 ## Elsewhere in CODEBASE
 
