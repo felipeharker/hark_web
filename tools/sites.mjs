@@ -57,8 +57,9 @@ export function mounts(root) {
 }
 
 /**
- * The file a URL path is served from, or null. Like Render: the path as a
- * file, then with .html, then as a folder's index.html.
+ * The file a URL path is served from, or null. Like Cloudflare, as
+ * wrangler.jsonc and web/portfolio/site/_redirects set it: the path as a
+ * file, then as a folder's index.html. A page answers only with its .html.
  */
 export function resolveUrl(mountList, urlPath) {
   const mount = mountList.find((m) => urlPath.startsWith(m.path) || urlPath === m.path.slice(0, -1));
@@ -66,7 +67,7 @@ export function resolveUrl(mountList, urlPath) {
   const rest = normalize(decodeURIComponent(urlPath.slice(mount.path.length - 1) || '/'));
   const base = join(mount.abs, rest);
   if (!base.startsWith(mount.abs)) return null;
-  for (const candidate of [base, `${base}.html`, join(base, 'index.html')]) {
+  for (const candidate of [base, join(base, 'index.html')]) {
     if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
   }
   return null;

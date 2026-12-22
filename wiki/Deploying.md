@@ -5,6 +5,40 @@ felipeharker.org is one Render static site, built from this repository's
 birding report and the resume are their own Render static sites, each
 deployed from its own repository's `main` the same way.
 
+## Moving to Cloudflare
+
+The family is moving from Render to Cloudflare
+(`planning/decisions.md`, 2026-12-22). Each site is a Cloudflare Worker of
+static files with no script, named as its Render service is, set up in its
+repository's `wrangler.jsonc` and deployed by Workers Builds from `main` on
+every push.
+
+| Setting | Value |
+|---|---|
+| Worker | `hark-site`, in the owner's Cloudflare account |
+| Repository / branch | `felipeharker/hark_web`, `main` |
+| Build command | `node tools/check.mjs && node tools/build.mjs`: a failing check stops the deploy |
+| Deploy command | `npx wrangler deploy` |
+| Published | `dist` |
+| Redirects | `web/portfolio/site/_redirects`, copied to `dist/` by the build: the old paths to the new sites, and a folder's `index.html` at the folder |
+
+Every file answers at its own path, as on Render, so a page keeps its
+`.html` address. One thing differs: Render also answered a page asked for
+without its `.html`, and Cloudflare, set up this way, does not. No page
+links one that way, and `tools/check.mjs` fails a link that does. A new
+part of the site at a path of its own (`SITES` in `tools/sites.mjs`) gets a
+line in `_redirects`, as `/standards` has, so its address without the
+closing slash leads to it.
+
+The other sites are set up the same way: the build command is the
+repository's check (`node tools/check.mjs`; Alexandria Phoenix runs
+`python3 tools/check_site.py`), and `_redirects` is in the published
+folder.
+
+Until a site's address is pointed at its Worker, Render still builds and
+serves it, and the rest of this page describes that. A `render.yaml` goes
+when its Render service does.
+
 ## What Render runs
 
 | Setting | Value |

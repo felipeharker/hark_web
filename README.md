@@ -33,12 +33,13 @@ hark_web/
   README.md           this page
   ARCHITECTURE.md     diagrams: how the sites, the stylesheet, the builds and the services relate
   AGENTS.md           rules for coding agents (CLAUDE.md points here)
-  render.yaml         the Render service, recorded
+  wrangler.jsonc      the Cloudflare Worker that publishes dist/
+  render.yaml         the Render service, recorded, until it is removed
   tools/
     sites.mjs         the parts served here, and the family of sites
     serve.mjs         serve the site locally, from source
     check.mjs         check pages, links, published files and docs
-    build.mjs         build the site into dist/ for Render
+    build.mjs         build the site into dist/ for the host
     wiki.mjs          publish wiki/ as the GitHub wiki
   web/
     standards/        the standard: site/hark.css, site/hark.js, docs/, the specimen page
@@ -89,10 +90,19 @@ node tools/check.mjs
 
 ## Deploying
 
-One Render static site, `hark-site`, deployed from `main` on every push:
-build command `node tools/build.mjs`, publish directory `dist`. Its redirect
-rules send the old paths `/academic/`, `/birds/` and `/resume/` to the new
-sites. See [wiki/Deploying.md](wiki/Deploying.md).
+The family is moving from Render to Cloudflare. Here that is the Worker
+`hark-site`, static files with no script, set up in
+[`wrangler.jsonc`](wrangler.jsonc): Workers Builds runs
+`node tools/check.mjs` and `node tools/build.mjs` on every push to `main`
+and, if both pass, publishes `dist`. `web/portfolio/site/_redirects`, which
+Cloudflare reads and does not serve, sends the old paths `/academic/`,
+`/birds/` and `/resume/` to the new sites and has a folder's `index.html`
+answer at the folder.
+
+Until felipeharker.org is pointed at the Worker, one Render static site,
+`hark-site`, still serves it, deployed from `main` on every push: build
+command `node tools/build.mjs`, publish directory `dist`, with the same
+redirects. See [wiki/Deploying.md](wiki/Deploying.md).
 
 ## Elsewhere in CODEBASE
 

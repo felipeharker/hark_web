@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Serves felipeharker.org locally, the way Render serves it.
+ * Serves felipeharker.org locally, the way Cloudflare serves it.
  *
  *   node tools/serve.mjs           serve every part from its source folder
  *   node tools/serve.mjs --dist    serve the built dist/ instead
@@ -42,7 +42,8 @@ createServer((req, res) => {
   }
   const file = resolveUrl(served, urlPath);
   // A folder's index reached without the trailing slash: redirect, so the
-  // page's relative links resolve against the folder, as they do on Render.
+  // page's relative links resolve against the folder, as they do on the live
+  // site, where web/portfolio/site/_redirects has a line for each such folder.
   if (file && file.endsWith('index.html') && !urlPath.endsWith('/') && !urlPath.endsWith('.html')) {
     res.writeHead(301, { Location: `${urlPath}/` });
     return res.end();

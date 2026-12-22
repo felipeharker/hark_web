@@ -4,6 +4,34 @@ Why felipeharker.org is built the way it is. Newest first. Each entry says
 what was decided, why, and what it replaced; reverse one by adding a new
 entry, not by editing an old one.
 
+## 2026-12-22 — Hosting moves from Render to Cloudflare
+
+**Every site moves from Render to Cloudflare, each as a Worker of static
+files with no script,** named as its Render service is and set up in its
+repository's `wrangler.jsonc`. Workers Builds deploys it from `main` on
+every push. **A site keeps its address:** each felipeharker.org name is
+pointed at its Worker once the Worker has been checked against the live
+site, and a Render service is removed only after that. DNS for
+felipeharker.org moved to Cloudflare the same day; the registration stays
+at Porkbun. *Why:* the owner's call — the domain, the sites and the apps
+beside them in one place.
+
+**Every push is still checked before it deploys.** A Worker's build command
+is its repository's check — here `node tools/check.mjs`, then the build —
+and Workers Builds deploys only if it passes. The `Check` GitHub Action
+still runs on every push and pull request. *Replaces:* Render's Auto-Deploy
+"After CI Checks Pass" (2026-10-28).
+
+**Every file answers at its own path.** A page keeps its `.html` address:
+Cloudflare's own handling, which redirects every `.html` address to one
+without it, is turned off (`html_handling: none`), and `_redirects` in the
+published folder has a folder's `index.html` answer at the folder and, on
+felipeharker.org, sends the old paths to the new sites. A page asked for
+without its `.html`, which Render also answered, is not found now; no page
+links one that way, and `resolveUrl` in each repository's tools no longer
+accepts such a link. *Why:* the addresses in every sitemap, canonical link
+and share card stay the ones that answer.
+
 ## 2026-11-30 — The birding report reads its map, places and species together
 
 **On the birding report the map sits beside the location list, sticky on a

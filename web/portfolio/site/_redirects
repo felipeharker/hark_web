@@ -1,0 +1,18 @@
+# Read by Cloudflare and not served. The build copies it to the root of dist/.
+
+# The paths that moved to their own sites in 2026-10, sent there with the
+# rest of the path.
+/academic https://academic.felipeharker.org/ 301
+/academic/* https://academic.felipeharker.org/:splat 301
+/birds https://birds.felipeharker.org/ 301
+/birds/* https://birds.felipeharker.org/:splat 301
+/resume https://resume.felipeharker.org/ 301
+/resume/* https://resume.felipeharker.org/:splat 301
+
+# wrangler.jsonc has every file answer only at its own path, so these rules
+# serve a folder's index.html at the folder: / here, and each part of the
+# site served at a path of its own (SITES in tools/sites.mjs), which gets a
+# line here so its address without the closing slash leads to it too.
+/ /index.html 200
+/standards /standards/ 301
+/*/ /:splat/index.html 200

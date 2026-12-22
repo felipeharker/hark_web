@@ -40,6 +40,8 @@ dist/
 *.log
 # Local agent settings
 .claude/settings.local.json
+# Wrangler's local state (wrangler dev)
+.wrangler/
 # This repo
 # PDFs stay out of the repository for now (see planning/decisions.md).
 *.pdf
