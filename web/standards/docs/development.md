@@ -6,7 +6,7 @@ and deployed.
 ## Four sites, four repositories
 
 felipeharker.org is the front of a family of four sites. Each is built from
-its own public repository and served by its own Render static site; all four
+its own public repository and served by its own Cloudflare Worker; all four
 are built to this one standard.
 
 | Site | Address | Repository | Stack |
@@ -217,7 +217,7 @@ it.
   `assets/projects/<slug>/<slug>-NN.jpg`.
 - Files outside `site/` — tools, docs, notes — are lowercase, with
   underscores or hyphens as the folder already uses.
-- Repositories are `hark_<name>`; their Render services `hark-<name>`.
+- Repositories are `hark_<name>`; their Cloudflare Workers `hark-<name>`.
 - Section ids: `sec-<name>`.
 - Images: see [`writing.md`](writing.md), "Images".
 
@@ -272,7 +272,7 @@ node tools/check.mjs     # must pass before every commit
    `npm run lint` must both pass, before its `tools/check.mjs` checks the
    build. `npm run dev` there serves the app at http://localhost:3000/.
 4. In `hark_web`, before a deploy, `node tools/build.mjs` and
-   `node tools/serve.mjs --dist` show exactly what Render will publish.
+   `node tools/serve.mjs --dist` show exactly what Cloudflare will publish.
 
 ## Changing the standard
 
@@ -291,40 +291,46 @@ node tools/check.mjs     # must pass before every commit
 
 ## Deploying
 
-One Render static site per repository, each deployed from `main` on every
-push, each described in its own `render.yaml`:
+One Cloudflare Worker per repository, static files with no script, each
+set up in its own `wrangler.jsonc`. Workers Builds runs the build command
+on every push to `main` and deploys with `npx wrangler deploy` only if it
+passes:
 
-| Service | Repository | Build command | Publish directory |
+| Worker | Repository | Build command | Published |
 |---|---|---|---|
-| `hark-site` | `hark_web` | `node tools/build.mjs` | `dist` |
-| `hark-academic` | `hark_academic` | none | `site` |
-| `hark-birding` | `hark_birding` | `cd web && npm ci && npm run build` | `web/out` |
-| `hark-resume` | `hark_resume` | none | `site` |
+| `hark-site` | `hark_web` | `node tools/check.mjs && node tools/build.mjs` | `dist` |
+| `hark-academic` | `hark_academic` | `node tools/check.mjs` | `site` |
+| `hark-birding` | `hark_birding` | `npm ci`, the build and the lint in `web/`, then `node tools/check.mjs` | `web/out` |
+| `hark-resume` | `hark_resume` | `node tools/check.mjs` | `site` |
 
 `hark-site`'s build fingerprints each page's stylesheet and script links
-(`hark.css?v=…`, `hark.js?v=…`) so a CDN can never pair a new page with an
+(`hark.css?v=…`, `hark.js?v=…`) so a cache can never pair a new page with an
 old stylesheet or script; write links without the fingerprint, and the
 build adds it. The other sites link both by their full addresses,
 unfingerprinted.
 
 Every site is served from felipeharker.org or a subdomain of it, each its
-Render service's custom domain: felipeharker.org is `hark-site`'s, and
-academic., birds. and resume.felipeharker.org (and the project sites'
-dove. and alexandria.) are Porkbun CNAMEs to their services'
-`onrender.com` addresses. Those addresses are turned off, so each site has
-one address. The
-old paths on felipeharker.org — `/academic/`,
-`/birds/`, `/resume/` — redirect to the new sites, path and all.
+Worker's custom domain, set in `wrangler.jsonc`: felipeharker.org is
+`hark-site`'s, and academic., birds. and resume.felipeharker.org (and the
+project sites' dove., charmera. and alexandria.) are their own Workers'.
+Each Worker's workers.dev and preview addresses are off, so each site has
+one address. Every file answers at its own path, and `_redirects` in the
+published folder has a folder's `index.html` answer at the folder. The old
+paths on felipeharker.org — `/academic/`, `/birds/`, `/resume/` — redirect
+to the new sites, path and all. The sites were on Render until 2026-12-22;
+a repository's `render.yaml` records the service left there until it is
+removed.
 
 ## Adding a site
 
 1. Make a repository `hark_<name>` in the shape above, starting from
    [`templates/page.html`](../templates/page.html) and from another site's
-   `tools/`, `AGENTS.md` and `render.yaml`.
-2. Make its Render static site, `hark-<name>`, from `main`, and give it a
-   custom domain, `<name>.felipeharker.org`: add it in the service's
-   settings, then a CNAME at Porkbun to the service's `onrender.com`
-   address. Past the plan's two, a custom domain costs $0.25 a month.
+   `tools/`, `AGENTS.md`, `wrangler.jsonc` and `_redirects`.
+2. Make its Cloudflare Worker, `hark-<name>`: connect the repository in
+   Workers Builds, with `main` as the branch and the check as the build
+   command. Its address, `<name>.felipeharker.org`, is a custom domain in
+   `wrangler.jsonc`, with `workers_dev` and `preview_urls` off; the first
+   deploy attaches it and makes its DNS record.
 3. Add it to `FAMILY` in `tools/sites.mjs` here and in every other
    repository's `tools/site.mjs` (and to `SITE_FAMILY` in the birding app's
    `siteConfig.ts`, which feeds both), then to every page's running head and

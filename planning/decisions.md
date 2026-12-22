@@ -16,6 +16,16 @@ felipeharker.org moved to Cloudflare the same day; the registration stays
 at Porkbun. *Why:* the owner's call — the domain, the sites and the apps
 beside them in one place.
 
+**The addresses moved the same day.** felipeharker.org is the custom domain
+of the Worker `hark-site`, set in `wrangler.jsonc`, and academic., birds.,
+resume., dove., charmera., alexandria., urbanism. and games.felipeharker.org
+are their Workers' the same way. Each Worker's workers.dev and preview
+addresses are off, so a site still has one address. `www` is a redirect
+rule on the zone, to felipeharker.org, not a site. The Render services
+stay, building from `main` and reaching no visitor, until the owner removes
+them; a `render.yaml` goes with its service. *Replaces:* the Render custom
+domains and Porkbun CNAMEs of 2026-10-28.
+
 **Every push is still checked before it deploys.** A Worker's build command
 is its repository's check — here `node tools/check.mjs`, then the build —
 and Workers Builds deploys only if it passes. The `Check` GitHub Action

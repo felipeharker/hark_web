@@ -5,7 +5,17 @@ sites beside it. Why
 things are the way they are is in [decisions.md](decisions.md). Tick an item
 when it is done, with the date.
 
-## Now: one address, one cookie, checks before deploys (2026-10-28)
+## Now: every site on Cloudflare (2026-12-22)
+
+- [x] DNS for felipeharker.org at Cloudflare; the registration stays at
+      Porkbun (2026-12-22)
+- [x] A Worker per site, set up in its `wrangler.jsonc` and built by Workers
+      Builds from `main`, the check first (2026-12-22)
+- [x] Every address is its Worker's custom domain; `www` is a redirect rule
+      (2026-12-22)
+- [ ] The Render services removed, and each `render.yaml` with them
+
+## Before: one address, one cookie, checks before deploys (2026-10-28)
 
 - [x] Render Subdomain off on every service with a custom domain (2026-10-28)
 - [x] `hark.js` shares the design in one cookie for felipeharker.org

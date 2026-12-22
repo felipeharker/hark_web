@@ -16,8 +16,8 @@ GitHub; every box names a real repository, folder, file or service.
 
 ## The whole system
 
-Four public repositories build four static sites, each on its own Render
-service. `hark_web` serves felipeharker.org — the portfolio and the standard
+Four public repositories build four static sites, each served by its own
+Cloudflare Worker. `hark_web` serves felipeharker.org — the portfolio and the standard
 — and its one stylesheet styles all four.
 
 ```mermaid
@@ -37,10 +37,10 @@ flowchart LR
   standards -. "linked by the page" .-> resume
   standards -. "fetched at build" .-> birds
 
-  web --> s1["Render 'hark-site'<br/>felipeharker.org"]
-  academic --> s2["Render 'hark-academic'<br/>academic.felipeharker.org"]
-  birds --> s3["Render 'hark-birding'<br/>birds.felipeharker.org"]
-  resume --> s4["Render 'hark-resume'<br/>resume.felipeharker.org"]
+  web --> s1["Cloudflare Worker 'hark-site'<br/>felipeharker.org"]
+  academic --> s2["Cloudflare Worker 'hark-academic'<br/>academic.felipeharker.org"]
+  birds --> s3["Cloudflare Worker 'hark-birding'<br/>birds.felipeharker.org"]
+  resume --> s4["Cloudflare Worker 'hark-resume'<br/>resume.felipeharker.org"]
 ```
 
 | Address | Repository, folder published | What it is |
@@ -56,7 +56,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   root["hark_web/"]
-  root --> rootfiles["README.md · ARCHITECTURE.md · AGENTS.md · CLAUDE.md<br/>render.yaml · .gitignore · .gitattributes · .node-version"]
+  root --> rootfiles["README.md · ARCHITECTURE.md · AGENTS.md · CLAUDE.md<br/>wrangler.jsonc · render.yaml · .gitignore · .gitattributes · .node-version"]
   root --> tools["tools/"]
   root --> wiki["wiki/<br/>how-to guides"]
   root --> planning["planning/<br/>roadmap.md · decisions.md"]
@@ -64,7 +64,7 @@ flowchart LR
   root --> web["web/"]
 
   tools --> t1["sites.mjs<br/>the parts served here, and the family"]
-  tools --> t2["build.mjs<br/>assembles dist/ for Render"]
+  tools --> t2["build.mjs<br/>assembles dist/ for Cloudflare"]
   tools --> t3["serve.mjs<br/>serves the site locally"]
   tools --> t4["check.mjs<br/>checks pages, links, files, docs"]
   tools --> t5["wiki.mjs<br/>writes wiki/ out as the GitHub wiki"]
@@ -159,16 +159,16 @@ flowchart LR
   dev --> check["node tools/check.mjs<br/>stylesheet · site links · internal links<br/>published files · docs"]
   check --> push["git push origin main"]
   push --> gh["GitHub<br/>felipeharker/hark_web"]
-  gh -- "auto-deploy" --> build["Render: node tools/build.mjs<br/>copy each part's folder to its path"]
+  gh -- "Workers Builds" --> build["Cloudflare: node tools/check.mjs,<br/>node tools/build.mjs<br/>copy each part's folder to its path"]
   sites["tools/sites.mjs"] -. "paths and folders" .-> build
   build --> dist["dist/<br/>/ · /standards/<br/>stylesheet links fingerprinted"]
-  dist -- "publish directory" --> live["felipeharker.org"]
+  dist -- "npx wrangler deploy" --> live["felipeharker.org"]
 ```
 
 `tools/sites.mjs` lists the parts served here and the family of sites; the
 build, the local server and the check all read it.
 `node tools/build.mjs && node tools/serve.mjs --dist` shows exactly what
-Render will publish.
+Cloudflare will publish.
 
 ## The birding report's data
 
@@ -243,18 +243,18 @@ flowchart TB
 
 | What | Where | Relationship |
 |---|---|---|
-| The live sites | Render static sites `hark-site`, `hark-academic`, `hark-birding`, `hark-resume` (project Hark, workspace Harker-Hub) | Each builds its repository's `main` on every push; `hark-site` serves felipeharker.org and www |
-| The old paths | `hark-site`'s Redirects/Rewrites | `/academic/*`, `/birds/*`, `/resume/*` → the same path on the new site |
-| DNS | Porkbun | `felipeharker.org` A record → Render; `www` CNAME → `hark-site.onrender.com`; `academic`, `birds`, `resume`, `dove`, `charmera`, `alexandria` and `urbanism` CNAMEs → their services' `onrender.com` addresses, each the service's custom domain on Render ($0.25 a month each past the plan's two) |
+| The live sites | Cloudflare Workers `hark-site`, `hark-academic`, `hark-birding`, `hark-resume`, in the owner's Cloudflare account, each set up in its repository's `wrangler.jsonc` | Workers Builds checks and builds each repository's `main` on every push and deploys it if the check passes; `hark-site` serves felipeharker.org |
+| The old paths | `_redirects` in the portfolio's published folder | `/academic/*`, `/birds/*`, `/resume/*` → the same path on the new site |
+| DNS | Cloudflare (the registration stays at Porkbun) | Each address is its Worker's custom domain, which makes and keeps its own record: `felipeharker.org`, and `academic`, `birds`, `resume`, `dove`, `charmera`, `alexandria`, `urbanism` and `games`. `www` is a redirect rule on the zone, to felipeharker.org. Mail for the domain is on records of its own |
 | `hark_portfolio_archive`, `hark_resume_archive`, `hark_birding_archive` | GitHub, archived | The three repositories the 2026-10-19 monorepo replaced; read-only, with their histories. None of the current repositories was made from them |
 | `hark_system_archive`, `hark_references_archive`, `hark_parametric_*_archive` | GitHub, archived | The old CODEBASE standards, an unused references repository, and the old parametric repositories |
 | `CODEBASE\parametric` | the private `parametric_*` repositories | The Rhino and Grasshopper work and its own standards; nothing here depends on it |
-| alexandria.felipeharker.org | Render static site `alexandria-phoenix`, in the Render project Parametric, from the private `alexandria_phoenix` (its `site/`) | A project site built to the standard: it links `hark.css` and `hark.js` from here, so it follows the reader's design. The portfolio's top row links it from two tiles, Parametric Studies (`/studies/`) and the Alexandria Phoenix Documentation (`/`), each in a new tab, and the running head from its Professional menu; its own running head and colophon link Portfolio, the documentation and the studies. Nothing here builds or changes it |
-| parametric-living.onrender.com | Render static site `parametric-living`, from the private `parametric_living`, in the Render project Archive | Its own site, outside the family and its standard. Still live, but no longer linked from here (2026-10-27); nothing here builds or changes it |
-| parametric-reference.onrender.com | Render static site `parametric-reference`, from the private `parametric_reference`, in the Render project Archive | The same: still live, outside the family on its own copy of the standard, and no longer linked from here (2026-10-27) |
+| Render | Static sites `hark-site`, `hark-academic`, `hark-birding`, `hark-resume` and the project sites' (workspace Harker-Hub) | Where the sites were until 2026-12-22. Each still builds its repository's `main`, as its `render.yaml` records, and reaches no visitor; the owner removes them |
+| alexandria.felipeharker.org | Cloudflare Worker `alexandria-phoenix`, from the private `alexandria_phoenix` (its `site/`) | A project site built to the standard: it links `hark.css` and `hark.js` from here, so it follows the reader's design. The portfolio's top row links it from two tiles, Parametric Studies (`/studies/`) and the Alexandria Phoenix Documentation (`/`), each in a new tab, and the running head from its Professional menu; its own running head and colophon link Portfolio, the documentation and the studies. Nothing here builds or changes it |
+| Parametric Living and Parametric Reference | Cloudflare Workers `parametric-living` and `parametric-reference`, from the private `parametric_living` and `parametric_reference` | Their own sites, outside the family; the second is on its own copy of the standard. Still live, but not linked from here since 2026-10-27; nothing here builds or changes them |
 | The GitHub wiki | github.com/felipeharker/hark_web/wiki | A copy of `wiki/`, replaced by `.github/workflows/wiki.yml` on every push to `main` that changes it |
 | Fonts | Google Fonts, by a `<link>` on every page (the birding app's in its `layout.tsx`) | Inter and IBM Plex Mono; Source Serif 4, loaded by `hark.js` for the serif design |
-| dove.felipeharker.org | Render static site `hark-dove-habitat`, from the public `hark_dove_habitat` | A project site, opened from its portfolio tile and from the birding report's Reference section; its running head and colophon link Portfolio, the Ornithology Report, itself and Charmera |
-| charmera.felipeharker.org | Render static site `hark-charmera`, from the public `hark_charmera` | A project site: custom firmware effects for the Kodak Charmera, opened from its portfolio tile and the Personal menu; its running head and colophon link Portfolio, the Ornithology Report, Dove Habitat and itself |
-| urbanism.felipeharker.org | Render static site `hark-urbanism`, from the private `hark_urbanism`, with its accounts API `hark-urbanism-api` | A project site, the game, outside the standard. The portfolio's top row and its Games menu open it. Its first address, hark-urbanism.onrender.com, stays on and forwards every visit to the new one, carrying a guest's city along. Nothing here builds or changes it |
+| dove.felipeharker.org | Cloudflare Worker `hark-dove-habitat`, from the public `hark_dove_habitat` | A project site, opened from its portfolio tile and from the birding report's Reference section; its running head and colophon link Portfolio, the Ornithology Report, itself and Charmera |
+| charmera.felipeharker.org | Cloudflare Worker `hark-charmera`, from the public `hark_charmera` | A project site: custom firmware effects for the Kodak Charmera, opened from its portfolio tile and the Personal menu; its running head and colophon link Portfolio, the Ornithology Report, Dove Habitat and itself |
+| urbanism.felipeharker.org | Cloudflare Worker `hark-urbanism`, from the private `hark_urbanism` | A project site, the game, outside the standard. The portfolio's top row and its Games menu open it. Its first address, hark-urbanism.onrender.com, forwards every visit to the new one, carrying a guest's city along, for as long as its Render service is kept. Nothing here builds or changes it |
 | Photos and map tiles | Macaulay Library CDN, Carto | Loaded by the birding report in the reader's browser |

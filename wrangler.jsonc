@@ -6,6 +6,13 @@
 {
   "name": "hark-site",
   "compatibility_date": "2026-12-01",
+  // The site's address. The deploy attaches it to this Worker and keeps its
+  // DNS record; the workers.dev and preview addresses are off, so the site
+  // has one address. www.felipeharker.org is not listed: a redirect rule on
+  // the zone sends it here (wiki/Deploying.md).
+  "routes": [{ "pattern": "felipeharker.org", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     // Every file answers at its own path and nowhere else, as it did on

@@ -12,7 +12,7 @@ These pages say how.
 | [Running Locally](Running-Locally.md) | Seeing the site on your machine before anything is pushed. |
 | [Editing the Portfolio](Editing-the-Portfolio.md) | Changing the front page: its rows, a cover, the About text. |
 | [Changing the Standard](Changing-the-Standard.md) | A token, a component, or a rule every page follows. |
-| [Deploying](Deploying.md) | How a push becomes the live site, and the Render settings. |
+| [Deploying](Deploying.md) | How a push becomes the live site, and the Cloudflare settings. |
 
 The academic projects, the birding report and the resume are their own
 sites, each in its own repository, and their guides are in their READMEs:
@@ -27,7 +27,7 @@ resume, and checking it prints).
 ```bash
 node tools/serve.mjs        # see the site at http://localhost:8000/
 node tools/check.mjs        # check it before every commit
-git push                    # main is live: Render deploys every push
+git push                    # main is live: Cloudflare deploys every push
 ```
 
 ## Using these pages on GitHub

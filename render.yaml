@@ -7,6 +7,10 @@
 # that changes it changes the service, and a setting changed in the dashboard
 # and not here is overwritten at the next sync.
 # See wiki/Deploying.md.
+#
+# felipeharker.org moved to the Cloudflare Worker hark-site on 2026-12-22
+# (wrangler.jsonc). This service still builds from main and no visitor
+# reaches it; this file goes when the service is removed.
 services:
   - type: web
     name: hark-site
@@ -20,6 +24,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+    # The names point at Cloudflare now. They stay listed because Render keeps
+    # the onrender.com address off only for a service with a custom domain.
     domains:
       - felipeharker.org
       - www.felipeharker.org
